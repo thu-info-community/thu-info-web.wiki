@@ -159,13 +159,36 @@ https://weixin.qq.com/g/AwYAAH_eDiTXufc8v5OE4RLBZrJztZOVNwhJhHPZIg8RhdgEsaFwq0fD
 ```
 ---
 ```
-get /api/socket?sectionid=1
+get /api/socket?sectionid=11
 ```
-获取sectionid为1的所有插座信息
+获取sectionid为11的所有插座信息，其中status是available,unavailable,unknown三者之一
 
 响应示例
 ```
-等会再写。。。
+[
+    {
+        "seatId": 3229,
+        "sectionId": 11,
+        "createdTime": "2020-12-23T13:42:07",
+        "updatedTime": "2020-12-23T13:42:07",
+        "status": "available"
+    },
+    {
+        "seatId": 3230,
+        "sectionId": 11,
+        "createdTime": "2020-12-23T13:42:07",
+        "updatedTime": "2020-12-23T13:42:07",
+        "status": "unavailable"
+    },
+    {
+        "seatId": 3231,
+        "sectionId": 11,
+        "createdTime": "2020-12-23T13:42:07",
+        "updatedTime": "2020-12-23T13:42:07",
+        "status": "unknown"
+    },
+省略省略。。。
+]
 ```
 ---
 ```
@@ -175,8 +198,13 @@ post /api/socket
 
 json示例
 ```
-
+{
+    "seatid":3229,
+    "isavailable":false
+}
 ```
+如果找不到seatid对应项会返回204 no content。
+
 ---
 ```
 get /api/version/{os}
